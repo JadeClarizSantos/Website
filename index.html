@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <style>
+        :root {
+            --bg-color: pink;
+            --nav-bg-color: black;
+            --nav-text-color: pink;
+            --content-bg-color: black;
+            --content-text-color: pink;
+            --box-bg-color: black;
+            --box-text-color: pink;
+            --footer-bg-color: black;
+            --footer-text-color: pink;
+            --link-color: white;
+        }
+        body.light-mode {
+            --bg-color: white;
+            --nav-bg-color: lightblue;
+            --nav-text-color: black;
+            --content-bg-color: lightblue;
+            --content-text-color: black;
+            --box-bg-color: lightblue;
+            --box-text-color: black;
+            --footer-bg-color: lightblue;
+            --footer-text-color: black;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        nav {
+            background-color: var(--nav-bg-color);
+            color: var(--nav-text-color);
+            padding: 1rem;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: var(--nav-text-color);
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        nav a:hover {
+            background-color: lightslategray;
+            transition: background-color 0.3s;
+        }
+        #theme-toggle {
+            background-color: var(--nav-text-color);
+            color: var(--nav-bg-color);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .content {
+            margin-top: 4rem;
+            padding: 2rem;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border-color: white;
+            padding: 15px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            font-family: serif;
+        }
+        .box1 {
+            width: 400px;
+            height: 150px;
+            padding: 15px;
+            margin: 20px auto;
+            border: 10px solid var(--box-bg-color);
+            background-color: var(--box-bg-color);
+            color: var(--box-text-color);
+            border-radius: 40px;
+            font-family: serif;
+            text-align: center;
+        }
+        .boxes-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .footer {
+            background-color: var(--footer-bg-color);
+            color: var(--footer-text-color);
+            text-align: center;
+            padding: 1rem;
+        }
+        .apply-btn {
+            display: inline-block;
+            background-color: blue;
+            color: white;
+            padding: 10px 30px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.5s ease;
+        }
+        .apply-btn:hover {
+            background-color: navy;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px navy(18, 3, 85, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="ssongs.html">Songs</a>
+        <a href="shuffle.html">Shuffle</a>
+        <a href="about.html">About</a>
+        <button id="theme-toggle">Toggle Theme</button>
+    </nav>
+    <div class="content-wrapper" style="flex: 1;">
+        <div class="content">
+            <b><h1>Welcome to my website!</h1></b>
+        </div>
+        <div class="box1">
+            <h1>Let's get started</h1>
+            <a href="songs.html" class="apply-btn">Songs</a>
+        </div>
+    </div>
+    <!-- Footer section with copyright and links -->
+    <footer class="footer">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+        <p>Follow me on <a href="https://www.instagram.com/clarizzzzzzz_/" style="color: pink; text-decoration: none;">Instagram</a></p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Function to update button text
+        function updateButtonText() {
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? 'Light mode' : 'Dark mode';
+        }
+
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+        }
+        updateButtonText();
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateButtonText();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - My Website</title>
+    <style>
+        :root {
+            --bg-color: pink;
+            --nav-bg-color: black;
+            --nav-text-color: pink;
+            --content-bg-color: black;
+            --content-text-color: pink;
+            --footer-bg-color: black;
+            --footer-text-color: pink;
+            --home-button-bg: pink;
+            --home-button-text: black;
+        }
+        body.light-mode {
+            --bg-color: white;
+            --nav-bg-color: lightblue;
+            --nav-text-color: black;
+            --content-bg-color: lightblue;
+            --content-text-color: black;
+            --footer-bg-color: lightblue;
+            --footer-text-color: black;
+            --home-button-bg: lightblue;
+            --home-button-text: black;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        nav {
+            background-color: var(--nav-bg-color);
+            color: var(--nav-text-color);
+            padding: 1rem;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: var(--nav-text-color);
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        nav a:hover {
+            background-color: lightslategray;
+            transition: background-color 0.3s;
+        }
+        #theme-toggle {
+            background-color: var(--nav-text-color);
+            color: var(--nav-bg-color);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .content {
+            margin-top: 4rem;
+            padding: 1rem;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border-color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            font-family: serif;
+            width: 250px;
+            height: 90px;
+        }
+        .home-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--home-button-bg);
+            color: var(--home-button-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .home-button:hover {
+            background-color: #ff69b4;
+        }
+        .footer {
+            background-color: var(--footer-bg-color);
+            color: var(--footer-text-color);
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            width: 100%;
+        }
+        .expanding-box {
+            margin-top: 4rem;
+            margin-left: 1rem;
+            padding: 8px 15px;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border: 1px solid lightblue;
+            border-radius: 30px;
+            font-family: serif;
+            resize: vertical;
+            min-height: 50px;
+            width: 300px;
+        }
+        .editable-content {
+            margin-top: 1rem;
+            padding: 8px 15px;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border: 1px solid white;
+            border-radius: 30px;
+            display: inline-block;
+            font-family: serif;
+            min-width: 250px;
+            min-height: 90px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="songs.html">Songs</a>
+        <a href="shuffle.html">Shuffle</a>
+        <a href="about.html">About</a>
+        <button id="theme-toggle">Toggle Theme</button>
+    </nav>
+    <div class="content">
+        <b><h1>About</h1></b>
+    </div>
+    <div class="editable-content" contenteditable="true">
+        <h1>Welcome to my Website</h1>
+        <h3>I am Jade Clariz Santos</h3>
+        <h3>Bachelor Science of Computer Science</h3>
+        <h3>Section 104</h3>
+        <h4>This Music website is for my project on Kolehiyo ng Lungsod ng Dasmariñas</h4>
+        <h4>Credits to all the authors of the songs that's in this website.</h4>
+    </div>
+    <div class="editable-content" contenteditable="true">
+        <h1>FAQ</h1>
+        <h3>Why create this website?</h3>
+        <h4>- This website contains music that serves as my most listened audio that i'll hand in as a project for our subject on Introduction to Programming</h4>
+    </div>
+    <div class="editable-content" contenteditable="true">
+        <h1>Contacts</h1>
+        <h3>For contact here is my information</h3>
+        <h3>Phone number</h3>
+        <h3>-09079305958</h3>
+        <h3>Email address</h3>
+        <h3>jcsantos@kld.edu.ph</h3>
+    </div>
+    <h2> </h2>
+     <!-- Footer section with copyright and links -->
+    <button class="home-button" onclick="window.location.href='2index.html'">Return Home</button>
+    <footer class="footer">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+        <p>Follow me on <a href="https://www.instagram.com/clarizzzzzzz_/" style="color: pink; text-decoration: none;">Instagram</a></p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Function to update button text
+        function updateButtonText() {
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? 'Light mode' : 'Dark mode';
+        }
+
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+        }
+        updateButtonText();
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateButtonText();
+        });
+    </script>
+</body>
+</html>

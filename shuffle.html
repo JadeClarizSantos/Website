@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shuffle - My Website</title>
+    <style>
+        :root {
+            --bg-color: pink;
+            --nav-bg-color: black;
+            --nav-text-color: pink;
+            --content-bg-color: black;
+            --content-text-color: pink;
+            --footer-bg-color: black;
+            --footer-text-color: pink;
+            --home-button-bg: pink;
+            --home-button-text: black;
+        }
+        body.light-mode {
+            --bg-color: white;
+            --nav-bg-color: lightblue;
+            --nav-text-color: black;
+            --content-bg-color: lightblue;
+            --content-text-color: black;
+            --footer-bg-color: lightblue;
+            --footer-text-color: black;
+            --home-button-bg: lightblue;
+            --home-button-text: black;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        nav {
+            background-color: var(--nav-bg-color);
+            color: var(--nav-text-color);
+            padding: 1rem;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: var(--nav-text-color);
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        nav a:hover {
+            background-color: lightslategray;
+            transition: background-color 0.3s;
+        }
+        #theme-toggle {
+            background-color: var(--nav-text-color);
+            color: var(--nav-bg-color);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .content {
+            margin-top: 4rem;
+            padding: 1rem;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border-color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            font-family: serif;
+        }
+        .home-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--home-button-bg);
+            color: var(--home-button-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .home-button:hover {
+            background-color: #ff69b4;
+        }
+        .footer {
+            background-color: var(--footer-bg-color);
+            color: var(--footer-text-color);
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            width: 100%;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+        }
+        button.shuffle-btn {
+            background-color: var(--home-button-bg);
+            color: var(--home-button-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button.shuffle-btn:hover {
+            background-color: #ff69b4;
+        }
+        #shuffled-result {
+            margin-top: 20px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="songs.html">Songs</a>
+        <a href="shuffle.html">Shuffle</a>
+        <a href="about.html">About</a>
+        <button id="theme-toggle">Toggle Theme</button>
+    </nav>
+    <div class="content">
+        <b><h1>Shuffle Songs</h1></b>
+        <p>Click shuffle to randomize your playlist and see the order. Then click play random song to open a random song on YouTube.</p>
+        <button class="shuffle-btn" onclick="shuffleSongs()">Shuffle Playlist</button>
+        <button class="shuffle-btn" onclick="playRandomSong()">Play Random Song</button>
+        <div id="shuffled-result"></div>
+    </div>
+    <button class="home-button" onclick="window.location.href='2index.html'">Return Home</button>
+    <!-- Footer section with copyright and links -->
+    <footer class="footer">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+        <p>Follow me on <a href="https://www.instagram.com/clarizzzzzzz_/" style="color: pink; text-decoration: none;">Instagram</a></p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Function to update button text
+        function updateButtonText() {
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? 'Light mode' : 'Dark mode';
+        }
+
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+        }
+        updateButtonText();
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateButtonText();
+        });
+
+        const songs = [
+            { title: "7/11 By Toneejay", url: "https://www.youtube.com/watch?v=9RJ-oc7cvW0" },
+            { title: "Nahanap Kita - Amiel Sol (Official Music Video)", url: "https://www.youtube.com/watch?v=FPz9GSC5QlM" },
+            { title: "Sagip - Jan Roberts (Lyric Visualizer)", url: "https://www.youtube.com/watch?v=C43pOpjLLfM" },
+            { title: "Huwag Kang Matakot - Eraserheads", url: "https://youtu.be/5vHGp_WCYjs?si=Y725uNVYTfR4-2QW" },
+            { title: "Malibu Nights - Lany", url: "https://youtu.be/g5xxhaKm1RQ?si=_rsJRW7_TuDQdiic" },
+            { title: "Leonora - Sugarcane", url: "https://youtu.be/hOf7m31ZvgQ?si=KyFp95vpLtwG-8xR" },
+            { title: "Buko - Jireh Lim", url: "https://youtu.be/5bbiaO8MGoM?si=S3fjj9wmysYWAeJx" },
+            { title: "The Scientist - Coldplay", url: "https://youtu.be/QSVfXaFNFho?si=BsEcyp8D7ahIU_HR" },
+            { title: "Lifetime - Ben & Ben", url: "https://youtu.be/oxsY8GvoQQE?si=oOhWS97riVzTIUKT" },
+            { title: "Sailor Song - Gigi Perez", url: "https://youtu.be/KZGWfHdfWQs?si=EBHpHCdsAc2Z93I5" }
+        ];
+
+        function getVideoId(url) {
+            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
+            return match ? match[1] : null;
+        }
+
+        function shuffleSongs() {
+            // Fisher-Yates shuffle algorithm
+            for (let i = songs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [songs[i], songs[j]] = [songs[j], songs[i]];
+            }
+            const shuffledTitles = songs.map(song => song.title);
+            document.getElementById('shuffled-result').textContent = 'Shuffled Playlist:\n' + shuffledTitles.join('\n');
+        }
+
+        function playRandomSong() {
+            if (songs.length === 0) {
+                alert('No songs available.');
+                return;
+            }
+            const randomIndex = Math.floor(Math.random() * songs.length);
+            const song = songs[randomIndex];
+            window.open(song.url, '_blank');
+        }
+    </script>
+</body>
+</html>

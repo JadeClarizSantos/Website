@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- HTML document declaration and head section for metadata and styles -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songs - My Website</title>
+    <style>
+        :root {
+            --bg-color: pink;
+            --nav-bg-color: black;
+            --nav-text-color: pink;
+            --content-bg-color: black;
+            --content-text-color: pink;
+            --box-bg-color: black;
+            --box-text-color: pink;
+            --footer-bg-color: black;
+            --footer-text-color: pink;
+            --home-button-bg: pink;
+            --home-button-text: black;
+        }
+        body.light-mode {
+            --bg-color: white;
+            --nav-bg-color: lightblue;
+            --nav-text-color: black;
+            --content-bg-color: lightblue;
+            --content-text-color: black;
+            --box-bg-color: lightblue;
+            --box-text-color: black;
+            --footer-bg-color: lightblue;
+            --footer-text-color: black;
+            --home-button-bg: lightblue;
+            --home-button-text: black;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 5rem;
+        }
+        nav {
+            background-color: var(--nav-bg-color);
+            color: var(--nav-text-color);
+            padding: 1rem;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: var(--nav-text-color);
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        nav a:hover {
+            background-color: lightslategray;
+            transition: background-color 0.3s;
+        }
+        #theme-toggle {
+            background-color: var(--nav-text-color);
+            color: var(--nav-bg-color);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .content {
+            margin: 1rem;
+            padding: 8px 15px;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border-color: white;
+            border-radius: 30px;
+            display: inline-block;
+            font-family: serif;
+        }
+        .centered-content {
+            margin: 1rem auto;
+            padding: 8px 15px;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border-color: white;
+            border-radius: 30px;
+            display: block;
+            font-family: serif;
+            text-align: center;
+            width: fit-content;
+        }
+        .image-container {
+            margin: 1rem auto;
+            padding: 8px 15px;
+            background-color: var(--content-bg-color);
+            color: var(--content-text-color);
+            border-color: white;
+            border-radius: 30px;
+            display: block;
+            font-family: serif;
+            text-align: center;
+            width: fit-content;
+        }
+        .home-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--home-button-bg);
+            color: var(--home-button-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .home-button:hover {
+            background-color: #ff69b4;
+        }
+        .box1, .box2, .box3 {
+            width: 500px;
+            height: 600px;
+            padding: 15px;
+            margin: 10px;
+            border: 10px solid var(--box-bg-color);
+            background-color: var(--box-bg-color);
+            color: var(--box-text-color);
+            border-radius: 40px;
+            font-family: serif;
+        }
+        .boxes-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 5rem;
+        }
+        .footer {
+            background-color: var(--footer-bg-color);
+            color: var(--footer-text-color);
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar with links to different pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="songs.html">Songs</a>
+        <a href="shuffle.html">Shuffle</a>
+        <a href="about.html">About</a>
+        <button id="theme-toggle">Toggle Theme</button>
+    </nav>
+    <!-- Main content section displaying the page title and description -->
+    <div class="content">
+        <b><h1>My Songs Page</h1></b>
+        <p>Here you can find more about my favorite songs and music recommendations.</p>
+    </div>
+    <!-- Centered content for Soft hearts Club -->
+    <div class="centered-content">
+        <h1>Soft hearts Club</h1>
+    </div>
+    <!-- Centered image below the title -->
+    <div class="image-container">
+        <img src="images/Soft-hearts-club.jpg" style="width: 400px; height: auto; padding:20px;" alt="Soft hearts Club">
+    </div>
+    <!-- Container for the three video boxes, centered and positioned below the content -->
+    <div class="boxes-container">
+        <!-- First video box with title, song details, and YouTube thumbnail -->
+        <div class="box1">
+            <center><b><h2>My Top 1 OPM Favorite Music </h2></b></center>
+            <h3 style="padding: 30px">7/11 By Toneejay</h3>
+            <a href="https://www.youtube.com/watch?v=9RJ-oc7cvW0" target="_blank">
+                <img src="https://img.youtube.com/vi/9RJ-oc7cvW0/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>This music is simple but direct, it's like a story of a sudden connection that I didn't expect but stayed in my mind.</p>
+        </div>
+        <!-- Second video box with title, song details, and YouTube thumbnail -->
+        <div class="box2">
+            <center><b><h2>My Top 2 OPM Favorite Music </h2></b></center>
+            <h3 style="padding: 30px">Nahanap Kita - Amiel Sol (Official Music Video)</h3>
+            <a href="https://www.youtube.com/watch?v=FPz9GSC5QlM" target="_blank">
+                <img src="https://img.youtube.com/vi/FPz9GSC5QlM/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>I chose this song because it represents captures the feeling of finally finding the right person at the right time like a long-awaited answer.
+</p>
+        </div>
+        <!-- Third video box with title, song details, and YouTube thumbnail -->
+        <div class="box3">
+            <center><b><h2>My Top 3 OPM Favorite Music </h2></b></center>
+            <h3 style="padding: 30px">Sagip - Jan Roberts (Lyric Visualizer)</h3>
+            <a href="https://www.youtube.com/watch?v=C43pOpjLLfM" target="_blank">
+                <img src="https://img.youtube.com/vi/C43pOpjLLfM/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>I chose this because it’s about someone who feels like a lifeline someone who catches you when everything feels heavy.</p>
+        </div>
+    </div>
+    <!-- Additional container for more song boxes below the existing ones -->
+    <div class="boxes-container">
+        <!-- Fourth video box -->
+        <div class="box1">
+            <center><b><h2>My Top 4 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">Huwag Kang Matakot - Eraserheads</h3>
+            <a href="https://youtu.be/5vHGp_WCYjs?si=Y725uNVYTfR4-2QW" target="_blank">
+                <img src="https://img.youtube.com/vi/5vHGp_WCYjs/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>- This song brings comfort and a sense of safety, reminding you to stay brave even during tough moments.</p>
+        </div>
+        <!-- Fifth video box -->
+        <div class="box2">
+            <center><b><h2>My Top 5 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">Malibu Nights - Lany</h3>
+            <a href="https://youtu.be/g5xxhaKm1RQ?si=_rsJRW7_TuDQdiic" target="_blank">
+                <img src="https://img.youtube.com/vi/g5xxhaKm1RQ/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>- A song that captures quiet heartbreak, helping you process emotions through its soft and honest melody.</p>
+        </div>
+        <!-- Sixth video box -->
+        <div class="box3">
+            <center><b><h2>My Top 6 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">Leonora - Sugarcane</h3>
+            <a href="https://youtu.be/hOf7m31ZvgQ?si=KyFp95vpLtwG-8xR" target="_blank">
+                <img src="https://img.youtube.com/vi/hOf7m31ZvgQ/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>- A warm and charming track that brings out the feeling of admiring someone from afar, filled with sincerity and longing.</p>
+        </div>
+    </div>
+    <!-- Second additional container for the remaining song boxes -->
+    <div class="boxes-container">
+        <!-- Seventh video box -->
+        <div class="box1">
+            <center><b><h2>My Top 7 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">Buko - Jireh Lim</h3>
+            <a href="https://youtu.be/5bbiaO8MGoM?si=S3fjj9wmysYWAeJx" target="_blank">
+                <img src="https://img.youtube.com/vi/5bbiaO8MGoM/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>A simple, sweet love song that reflects pure happiness and the beauty of uncomplicated love.</p>
+        </div>
+        <!-- Eighth video box -->
+        <div class="box2">
+            <center><b><h2>My Top 8 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">The Scientist - Coldplay</h3>
+            <a href="https://youtu.be/QSVfXaFNFho?si=BsEcyp8D7ahIU_HR" target="_blank">
+                <img src="https://img.youtube.com/vi/QSVfXaFNFho/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>I chose this song because this lyrics are emotional and relatable, expressing regret and the desire to make things right.</p>
+        </div>
+        <!-- Ninth video box -->
+        <div class="box3">
+            <center><b><h2>My Top 9 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">Lifetime - Ben & Ben</h3>
+            <a href="https://youtu.be/oxsY8GvoQQE?si=oOhWS97riVzTIUKT" target="_blank">
+                <img src="https://img.youtube.com/vi/oxsY8GvoQQE/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>I chose this song because it speaks to the painful thought of loving someone without ever telling them. It’s a song that captures the ache of missed timing.</p>
+        </div>
+    </div>
+    <!-- Additional container for the tenth song box -->
+    <div class="boxes-container">
+        <!-- Tenth video box -->
+        <div class="box1">
+            <center><b><h2>My Top 10 Favorite Music</h2></b></center>
+            <h3 style="padding: 30px">Sailor Song - Gigi Perez</h3>
+            <a href="https://youtu.be/KZGWfHdfWQs?si=EBHpHCdsAc2Z93I5" target="_blank">
+                <img src="https://img.youtube.com/vi/KZGWfHdfWQs/hqdefault.jpg"
+                    style="width:480px; border-radius:15px; cursor:pointer;">
+            </a>
+            <p>I chose this song because it feels raw, emotional, and honest. It expresses the kind of longing that stays with you, even when you try to move forward.</p>
+        </div>
+    </div>
+    <!-- Button to return to the home page -->
+    <button class="home-button" onclick="window.location.href='2index.html'">Return Home</button>
+    <!-- Footer section with copyright and links -->
+    <footer class="footer">
+        <p>&copy; 2025 My Website. All rights reserved.</p>
+        <p>Follow me on <a href="https://www.instagram.com/clarizzzzzzz_/" style="color: pink; text-decoration: none;">Instagram</a></p>
+    </footer>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Function to update button text
+        function updateButtonText() {
+            const isLightMode = body.classList.contains('light-mode');
+            themeToggle.textContent = isLightMode ? 'Light mode' : 'Dark mode';
+        }
+
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+        }
+        updateButtonText();
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateButtonText();
+        });
+    </script>
+</body>
+
+</html>
