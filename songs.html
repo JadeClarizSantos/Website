@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- HTML document declaration and head section for metadata and styles -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,16 +38,19 @@
             display: flex;
             flex-direction: column;
             padding-top: 5rem;
+            padding-bottom: 4rem;
         }
         nav {
             background-color: var(--nav-bg-color);
             color: var(--nav-text-color);
             padding: 1rem;
             text-align: center;
-            width: 100%;
+            width: 80%;
+            margin: 0 auto;
             position: fixed;
             top: 0;
             left: 0;
+            right: 0;
             z-index: 1000;
         }
         nav a {
@@ -118,7 +120,7 @@
             transition: background-color 0.3s;
         }
         .home-button:hover {
-            background-color: #ff69b4;
+            background-color: lightslategray;
         }
         .box1, .box2, .box3 {
             width: 500px;
@@ -133,8 +135,9 @@
         }
         .boxes-container {
             display: flex;
+            flex-direction: column;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
             margin-top: 5rem;
         }
         .footer {
@@ -142,7 +145,9 @@
             color: var(--footer-text-color);
             text-align: center;
             padding: 1rem;
-            margin-top: auto;
+            position: fixed;
+            bottom: 0;
+            left: 0;
             width: 100%;
         }
     </style>
